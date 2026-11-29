@@ -80,4 +80,4 @@ As dez consultas de [`sql/04_relatorios.sql`](sql/04_relatorios.sql) usam `SELEC
 - [ ] Executar o script de relatórios no Supabase e conferir as dez consultas.
 - [x] Adicionar capturas reais da estrutura, dos dados, do DER e das operações CRUD em `evidencias/`.
 - [ ] Revisar o material e adaptar a redação/decisões para refletir o entendimento do estudante.
-- [ ] Publicar esta pasta como repositório público no GitHub e confirmar que o link abre sem login.
+- [x] Publicar esta pasta como repositório público no GitHub e confirmar que o link abre sem login.
