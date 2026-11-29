@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1010" viewBox="0 0 1500 1010" role="img" aria-labelledby="title desc">
+  <title id="title">DER — VetCare</title>
+  <desc id="desc">Diagrama entidade-relacionamento da rede veterinária VetCare com cardinalidades e atributos chave.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f5f8fc}.card{fill:#fff;stroke:#bfd0e3;stroke-width:2;rx:12}.head{fill:#dcecff;rx:12}.name{font:700 18px Arial,sans-serif;fill:#123252}.attr{font:14px Arial,sans-serif;fill:#243b53}.rel{stroke:#466987;stroke-width:2.5;fill:none}.label{font:700 13px Arial,sans-serif;fill:#234}.title{font:700 29px Arial,sans-serif;fill:#123252}.subtitle{font:15px Arial,sans-serif;fill:#526b82}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="1010"/>
+  <text class="title" x="52" y="52">VetCare | Diagrama Entidade-Relacionamento</text>
+  <text class="subtitle" x="52" y="80">Chaves primárias sublinhadas • atributos multivalorados em tabela própria • associação N:N resolvida</text>
+  <!-- relationship connectors behind entities -->
+  <path class="rel" d="M350 280 H440"/><text class="label" x="365" y="267">1 : N</text>
+  <path class="rel" d="M210 390 V420 H210 V450"/><text class="label" x="222" y="437">1 : N</text>
+  <path class="rel" d="M700 280 H790"/><text class="label" x="710" y="267">1 : 0..1</text>
+  <path class="rel" d="M700 335 H745 V510 H790"/><text class="label" x="710" y="490">1 : N</text>
+  <path class="rel" d="M1050 280 H1135 V510 H1050"/><text class="label" x="1061" y="267">1 : N</text>
+  <path class="rel" d="M920 390 V440"/><text class="label" x="928" y="421">1 : N</text>
+  <path class="rel" d="M920 690 V755"/><text class="label" x="930" y="730">1 : N</text>
+  <path class="rel" d="M1285 650 V715 H1080 V850 H1050"/><text class="label" x="1120" y="705">1 : N</text>
+  <!-- entities -->
+  <g transform="translate(70 170)"><rect class="card" width="280" height="220"/><rect class="head" width="280" height="42"/><text class="name" x="18" y="28">TUTORES</text><text class="attr" x="18" y="70"><tspan font-weight="bold" text-decoration="underline">PK id</tspan><tspan> : BIGINT</tspan></text><text class="attr" x="18" y="96">nome, cpf (UNIQUE), nascimento</text><text class="attr" x="18" y="122">endereço composto:</text><text class="attr" x="30" y="146">logradouro, número, complemento</text><text class="attr" x="30" y="170">bairro, cidade, UF, CEP</text><text class="attr" x="18" y="196">total gasto (derivado)</text></g>
+  <g transform="translate(440 170)"><rect class="card" width="260" height="220"/><rect class="head" width="260" height="42"/><text class="name" x="18" y="28">PACIENTES</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK id</tspan><tspan> : BIGINT</tspan></text><text class="attr" x="18" y="105">FK tutor_id</text><text class="attr" x="18" y="135">nome, espécie, raça, sexo</text><text class="attr" x="18" y="165">data_nascimento, peso_kg</text><text class="attr" x="18" y="195">idade (derivada)</text></g>
+  <g transform="translate(790 170)"><rect class="card" width="260" height="220"/><rect class="head" width="260" height="42"/><text class="name" x="18" y="28">MICROCHIPS</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK id</tspan><tspan> : BIGINT</tspan></text><text class="attr" x="18" y="105">FK paciente_id (UNIQUE)</text><text class="attr" x="18" y="135">codigo (UNIQUE)</text><text class="attr" x="18" y="165">instalado_em</text><text class="attr" x="18" y="195">um chip por paciente</text></g>
+  <g transform="translate(70 450)"><rect class="card" width="280" height="170"/><rect class="head" width="280" height="42"/><text class="name" x="18" y="28">TUTOR_TELEFONES</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK/FK tutor_id</tspan></text><text class="attr" x="18" y="105"><tspan font-weight="bold" text-decoration="underline">PK telefone</tspan></text><text class="attr" x="18" y="135">tipo</text></g>
+  <g transform="translate(790 450)"><rect class="card" width="260" height="240"/><rect class="head" width="260" height="42"/><text class="name" x="18" y="28">CONSULTAS</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK id</tspan><tspan> : BIGINT</tspan></text><text class="attr" x="18" y="105">FK paciente_id</text><text class="attr" x="18" y="135">FK veterinario_id</text><text class="attr" x="18" y="165">agendada_para</text><text class="attr" x="18" y="195">status, observacoes</text></g>
+  <g transform="translate(1135 170)"><rect class="card" width="300" height="220"/><rect class="head" width="300" height="42"/><text class="name" x="18" y="28">VETERINARIOS</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK id</tspan><tspan> : BIGINT</tspan></text><text class="attr" x="18" y="105">nome</text><text class="attr" x="18" y="135">crmv (UNIQUE)</text><text class="attr" x="18" y="165">especialidade</text><text class="attr" x="18" y="195">email (UNIQUE)</text></g>
+  <g transform="translate(1135 450)"><rect class="card" width="300" height="200"/><rect class="head" width="300" height="42"/><text class="name" x="18" y="28">SERVICOS</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK id</tspan><tspan> : BIGINT</tspan></text><text class="attr" x="18" y="105">codigo (UNIQUE), nome</text><text class="attr" x="18" y="135">categoria, preco_base</text><text class="attr" x="18" y="165">ativo</text></g>
+  <g transform="translate(790 755)"><rect class="card" width="260" height="190"/><rect class="head" width="260" height="42"/><text class="name" x="18" y="28">CONSULTA_SERVICOS</text><text class="attr" x="18" y="75"><tspan font-weight="bold" text-decoration="underline">PK/FK consulta_id</tspan></text><text class="attr" x="18" y="105"><tspan font-weight="bold" text-decoration="underline">PK/FK servico_id</tspan></text><text class="attr" x="18" y="135">quantidade</text><text class="attr" x="18" y="165">preco_unitario (histórico)</text></g>
+  <text class="subtitle" x="52" y="970">Consultas N:N Serviços via CONSULTA_SERVICOS; o preço unitário preserva o valor praticado no atendimento.</text>
+</svg>

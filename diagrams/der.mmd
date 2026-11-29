@@ -1,0 +1,61 @@
+erDiagram
+    TUTORES ||--|{ PACIENTES : cadastra
+    TUTORES ||--|{ TUTOR_TELEFONES : possui
+    PACIENTES ||--o| MICROCHIPS : identifica
+    PACIENTES ||--o{ CONSULTAS : realiza
+    VETERINARIOS ||--o{ CONSULTAS : atende
+    CONSULTAS ||--o{ CONSULTA_SERVICOS : inclui
+    SERVICOS ||--o{ CONSULTA_SERVICOS : compoe
+
+    TUTORES {
+        bigint id PK
+        varchar nome
+        char cpf UK
+        date data_nascimento
+        varchar endereco_composto
+    }
+    TUTOR_TELEFONES {
+        bigint tutor_id PK,FK
+        varchar telefone PK
+        varchar tipo
+    }
+    PACIENTES {
+        bigint id PK
+        bigint tutor_id FK
+        varchar nome
+        varchar especie
+        varchar raca
+        date data_nascimento
+        numeric peso_kg
+    }
+    MICROCHIPS {
+        bigint id PK
+        bigint paciente_id FK,UK
+        varchar codigo UK
+        date instalado_em
+    }
+    VETERINARIOS {
+        bigint id PK
+        varchar nome
+        varchar crmv UK
+        varchar especialidade
+    }
+    CONSULTAS {
+        bigint id PK
+        bigint paciente_id FK
+        bigint veterinario_id FK
+        timestamptz agendada_para
+        varchar status
+    }
+    SERVICOS {
+        bigint id PK
+        varchar codigo UK
+        varchar nome
+        numeric preco_base
+    }
+    CONSULTA_SERVICOS {
+        bigint consulta_id PK,FK
+        bigint servico_id PK,FK
+        smallint quantidade
+        numeric preco_unitario
+    }
